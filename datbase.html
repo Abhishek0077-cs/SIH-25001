@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Surveillance DB & Cloud Setup</title>
+    <link rel="stylesheet" href="database.css">
+       
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 Health Surveillance Database & Cloud Setup</h1>
+        <p class="subtitle">Complete infrastructure for water-borne disease monitoring system</p>
+        
+        <div class="main-grid">
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">🏗️</span>
+                    Cloud Architecture Overview
+                </div>
+                <div class="cloud-grid">
+                    <div class="cloud-service">
+                        <div class="service-title">Application Layer</div>
+                        <div class="service-desc">Containerized microservices</div>
+                        <div class="specs">
+                            <strong>AWS EKS</strong><br>
+                            • Auto-scaling pods<br>
+                            • Load balancer integration<br>
+                            • Multi-AZ deployment
+                        </div>
+                    </div>
+                    
+                    <div class="cloud-service">
+                        <div class="service-title">Database Cluster</div>
+                        <div class="service-desc">Multi-database setup</div>
+                        <div class="specs">
+                            <strong>AWS RDS + DynamoDB</strong><br>
+                            • PostgreSQL for relational data<br>
+                            • DynamoDB for IoT sensor data<br>
+                            • Read replicas for analytics
+                        </div>
+                    </div>
+                    
+                    <div class="cloud-service">
+                        <div class="service-title">Real-time Processing</div>
+                        <div class="service-desc">Stream processing pipeline</div>
+                        <div class="specs">
+                            <strong>AWS Kinesis + Lambda</strong><br>
+                            • Real-time data ingestion<br>
+                            • Serverless processing<br>
+                            • Auto-scaling triggers
+                        </div>
+                    </div>
+                    
+                    <div class="cloud-service">
+                        <div class="service-title">ML/AI Platform</div>
+                        <div class="service-desc">Model training & inference</div>
+                        <div class="specs">
+                            <strong>AWS SageMaker</strong><br>
+                            • Model endpoints<br>
+                            • A/B testing capabilities
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">💾</span>
+                    Storage & Backup Strategy
+                </div>
+                <div class="cloud-grid">
+                    <div class="cloud-service">
+                        <div class="service-title">Primary Storage</div>
+                        <div class="service-desc">High-performance databases</div>
+                        <div class="specs">
+                            <strong>Multi-tier Storage</strong><br>
+                            • RDS for transactional data<br>
+                            • S3 for file storage<br>
+                            • ElastiCache for caching
+                        </div>
+                    </div>
+                    
+                    <div class="cloud-service">
+                        <div class="service-title">Data Warehouse</div>
+                        <div class="service-desc">Analytics & reporting</div>
+                        <div class="specs">
+                            <strong>AWS Redshift</strong><br>
+                            • Columnar storage<br>
+                            • Automated backups<br>
+                            • Scalable clusters
+                        </div>
+                    </div>
+                    
+                    <div class="cloud-service">
+                        <div class="service-title">Backup & Recovery</div>
+                        <div class="service-desc">Disaster recovery plan</div>
+                        <div class="specs">
+                            <strong>Cross-region Backup</strong><br>
+                            • Daily automated backups<br>
+                            • Point-in-time recovery<br>
+                            • 99.9% availability SLA
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section db-schema">
+            <div class="section-title">
+                <span class="icon">🗃️</span>
+                Database Schema Design
+            </div>
+            
+            <div class="table-container">
+                <div class="table-card">
+                    <div class="table-name">👥 users</div>
+                    <div class="field">
+                        <span class="field-name">user id</span>
+                        <span class="field-type pk">UUID PRIMARY KEY</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">phone number</span>
+                        <span class="field-type">VARCHAR(15) UNIQUE</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">name</span>
+                        <span class="field-type">VARCHAR(100)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">role</span>
+                        <span class="field-type">ENUM('asha', 'volunteer', 'clinic', 'official')</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">location id</span>
+                        <span class="field-type fk">UUID FK</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">language preference</span>
+                        <span class="field-type">VARCHAR(10)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">created at</span>
+                        <span class="field-type">TIMESTAMPTZ</span>
+                    </div>
+                </div>
+                
+                <div class="table-card">
+                    <div class="table-name">🏥 health reports</div>
+                    <div class="field">
+                        <span class="field-name">report id</span>
+                        <span class="field-type pk">UUID PRIMARY KEY</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">reporter id</span>
+                        <span class="field-type fk">UUID FK</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">patient age</span>
+                        <span class="field-type">INTEGER</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">symptoms</span>
+                        <span class="field-type">JSONB</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">severity</span>
+                        <span class="field-type">ENUM('mild', 'moderate', 'severe')</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">location Coordinates</span>
+                        <span class="field-type">POINT</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">water source id</span>
+                        <span class="field-type fk">UUID FK</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">reported at</span>
+                        <span class="field-type">TIMESTAMPTZ</span>
+                    </div>
+                </div>
+                
+                <div class="table-card">
+                    <div class="table-name"> water sources</div>
+                    <div class="field">
+                        <span class="field-name">source id</span>
+                        <span class="field-type pk">UUID PRIMARY KEY</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">source name</span>
+                        <span class="field-type">VARCHAR(100)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">source type</span>
+                        <span class="field-type">ENUM('well', 'river', 'pond', 'tank')</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">coordinates</span>
+                        <span class="field-type">POINT</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">village id</span>
+                        <span class="field-type fk">UUID FK</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">installation date</span>
+                        <span class="field-type">DATE</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">status</span>
+                        <span class="field-type">ENUM('active', 'inactive', 'contaminated')</span>
+                    </div>
+                </div>
+                
+                <div class="table-card">
+                    <div class="table-name"> water_quality_tests</div>
+                    <div class="field">
+                        <span class="field-name">test id</span>
+                        <span class="field-type pk">UUID PRIMARY KEY</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">source id</span>
+                        <span class="field-type fk">UUID FK</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">ph level</span>
+                        <span class="field-type">DECIMAL(3,1)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">turbidity</span>
+                        <span class="field-type">DECIMAL(5,2)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">bacterial count</span>
+                        <span class="field-type">INTEGER</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">test method</span>
+                        <span class="field-type">ENUM('manual', 'iot_sensor')</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">tested at</span>
+                        <span class="field-type">TIMESTAMPTZ</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">is contaminated</span>
+                        <span class="field-type">BOOLEAN</span>
+                    </div>
+                </div>
+                
+                <div class="table-card">
+                    <div class="table-name"> Outbreak alerts</div>
+                    <div class="field">
+                        <span class="field-name">alertid:-</span>
+                        <span class="field-type pk">UUID PRIMARY KEY</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">region id:-</span>
+                        <span class="field-type fk">UUID FK</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">disease type:-</span>
+                        <span class="field-type">VARCHAR(50)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">risk level:-</span>
+                        <span class="field-type">ENUM('low', 'medium', 'high', 'critical')</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">affected population:-</span>
+                        <span class="field-type">INTEGER</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">prediction confidence:-</span>
+                        <span class="field-type">DECIMAL(3,2)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">status</span>
+                        <span class="field-type">ENUM('active', 'resolved', 'escalated')</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">created at:-</span>
+                        <span class="field-type">TIMESTAMPTZ</span>
+                    </div>
+                </div>
+                
+                <div class="table-card">
+                    <div class="table-name"> locations</div>
+                    <div class="field">
+                        <span class="field-name">locationid:-</span>
+                        <span class="field-type pk">UUID PRIMARY KEY</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">village name:-</span>
+                        <span class="field-type">VARCHAR(100)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">block name:-</span>
+                        <span class="field-type">VARCHAR(100)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">district name:-</span>
+                        <span class="field-type">VARCHAR(100)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">state name:-</span>
+                        <span class="field-type">VARCHAR(100)</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">coordinates:-</span>
+                        <span class="field-type">POINT</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">population:-</span>
+                        <span class="field-type">INTEGER</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-name">tribalarea:-</span>
+                        <span class="field-type">BOOLEAN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="code-section">
+            <div class="code-header">🚀 Database Setup Scripts</div>
+            <button class="copy-btn" onclick="copyCode('db-setup')">Copy</button>
+            <pre id="db-setup"><code>-- Create database and extensions
+CREATE DATABASE health_surveillance;
+\c health_surveillance;
+
+-- Enable extensions
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS "postgis";
+CREATE EXTENSION IF NOT EXISTS "pg_stat_statements";
+
+-- Create enum types
+CREATE TYPE user_role AS ENUM ('asha', 'volunteer', 'clinic', 'official');
+CREATE TYPE severity_level AS ENUM ('mild', 'moderate', 'severe');
+CREATE TYPE source_type AS ENUM ('well', 'river', 'pond', 'tank');
+CREATE TYPE alert_status AS ENUM ('active', 'resolved', 'escalated');
+CREATE TYPE risk_level AS ENUM ('low', 'medium', 'high', 'critical');
+
+-- Create tables
+CREATE TABLE locations (
+    location_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    village_name VARCHAR(100) NOT NULL,
+    block_name VARCHAR(100) NOT NULL,
+    district_name VARCHAR(100) NOT NULL,
+    state_name VARCHAR(100) NOT NULL,
+    coordinates POINT NOT NULL,
+    population INTEGER,
+    tribal_area BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE users (
+    user_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    phone_number VARCHAR(15) UNIQUE NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    role user_role NOT NULL,
+    location_id UUID REFERENCES locations(location_id),
+    language_preference VARCHAR(10) DEFAULT 'en',
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE water_sources (
+    source_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    source_name VARCHAR(100) NOT NULL,
+    source_type source_type NOT NULL,
+    coordinates POINT NOT NULL,
+    village_id UUID REFERENCES locations(location_id),
+    installation_date DATE,
+    status VARCHAR(20) DEFAULT 'active',
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Create indexes for better performance
+CREATE INDEX idx_users_phone ON users(phone_number);
+CREATE INDEX idx_users_role ON users(role);
+CREATE INDEX idx_locations_coordinates ON locations USING GIST(coordinates);
+CREATE INDEX idx_water_sources_coordinates ON water_sources USING GIST(coordinates);
+
+-- Create partitioned table for high-volume data
+CREATE TABLE health_reports (
+    report_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    reporter_id UUID REFERENCES users(user_id),
+    patient_age INTEGER,
+    symptoms JSONB,
+    severity severity_level,
+    location_coordinates POINT,
+    water_source_id UUID REFERENCES water_sources(source_id),
+    reported_at TIMESTAMPTZ DEFAULT NOW()
+) PARTITION BY RANGE (reported_at);
+
+-- Create monthly partitions
+CREATE TABLE health_reports_2025_01 PARTITION OF health_reports
+    FOR VALUES FROM ('2025-01-01') TO ('2025-02-01');
+CREATE TABLE health_reports_2025_02 PARTITION OF health_reports
+    FOR VALUES FROM ('2025-02-01') TO ('2025-03-01');</code></pre>
+        </div>
+        
+        <div class="code-section">
+            <div class="code-header">☁️ AWS Infrastructure as Code (Terraform)</div>
+            <button class="copy-btn" onclick="copyCode('terraform')">Copy</button>
+            <pre id="terraform"><code># main.tf
+provider "aws" {
+  region = "ap-south-1"  # Mumbai region for India
+}
+
+# VPC Configuration
+resource "aws_vpc" "health_surveillance_vpc" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_hostnames = true
+  enable_dns_support   = true
+
+  tags = {
+    Name = "health-surveillance-vpc"
+  }
+}
+
+# EKS Cluster for container orchestration
+resource "aws_eks_cluster" "health_cluster" {
+  name     = "health-surveillance-cluster"
+  role_arn = aws_iam_role.eks_cluster_role.arn
+  version  = "1.27"
+
+  vpc_config {
+    subnet_ids = [aws_subnet.private_subnet_1.id, aws_subnet.private_subnet_2.id]
+    
+    endpoint_config {
+      private_access = true
+      public_access  = true
+    }
+  }
+
+  depends_on = [aws_iam_role_policy_attachment.eks_cluster_policy]
+}
+
+# RDS PostgreSQL for main database
+resource "aws_db_instance" "health_db" {
+  identifier = "health-surveillance-db"
+  
+  engine         = "postgres"
+  engine_version = "15.4"
+  instance_class = "db.r6g.xlarge"
+  
+  allocated_storage     = 100
+  max_allocated_storage = 1000
+  storage_encrypted     = true
+  
+  db_name  = "health_surveillance"
+  username = "healthadmin"
+  password = var.db_password
+  
+  vpc_security_group_ids = [aws_security_group.rds_sg.id]
+  db_subnet_group_name   = aws_db_subnet_group.health_db_subnet_group.name
+  
+  backup_retention_period = 7
+  backup_window          = "03:00-04:00"
+  maintenance_window     = "sun:04:00-sun:05:00"
+  
+  skip_final_snapshot = false
+  final_snapshot_identifier = "health-db-final-snapshot"
+  
+  tags = {
+    Name = "health-surveillance-db"
+  }
+}
+
+# DynamoDB for IoT sensor data
+resource "aws_dynamodb_table" "sensor_data" {
+  name           = "water-sensor-data"
+  billing_mode   = "PAY_PER_REQUEST"
+  hash_key       = "sensor_id"
+  range_key      = "timestamp"
+
+  attribute {
+    name = "sensor_id"
+    type = "S"
+  }
+
+  attribute {
+    name = "timestamp"
+    type = "S"
+  }
+
+  ttl {
+    attribute_name = "ttl"
+    enabled        = true
+  }
+
+  tags = {
+    Name = "sensor-data-table"
+  }
+}
+
+# Kinesis Data Streams for real-time processing
+resource "aws_kinesis_stream" "health_data_stream" {
+  name        = "health-data-stream"
+  shard_count = 2
+
+  shard_level_metrics = [
+    "IncomingBytes",
+    "OutgoingBytes",
+  ]
+
+  tags = {
+    Environment = "production"
+  }
+}
+
+# Lambda function for stream processing
+resource "aws_lambda_function" "process_health_data" {
+  filename         = "lambda_function.zip"
+  function_name    = "process-health-data"
+  role            = aws_iam_role.lambda_role.arn
+  handler         = "index.handler"
+  runtime         = "python3.9"
+  timeout         = 30
+
+  environment {
+    variables = {
+      DB_HOST = aws_db_instance.health_db.endpoint
+      DB_NAME = aws_db_instance.health_db.db_name
+    }
+  }
+}</code></pre>
+        </div>
+        
+        <div class="code-section">
+            <div class="code-header">🐳 Docker & Kubernetes Configuration</div>
+            <button class="copy-btn"></button>
+            </div>
+        <script src="proj.js"></script>
+        </body>
